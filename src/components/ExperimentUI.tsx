@@ -1,6 +1,6 @@
 // File: src/components/ExperimentUI.tsx
 import { useState } from 'react';
-import { Menu } from 'lucide-react';
+import { Menu, Play, ClipboardList, ChevronRight } from 'lucide-react';
 import { useTelemetryStore } from '../store';
 
 export function ExperimentUI() {
@@ -28,18 +28,33 @@ export function ExperimentUI() {
   if (appPhase === 'registration' && !experimentMode) {
     return (
       <div className="absolute inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm pointer-events-auto">
-        <div className="bg-black/70 border border-white/20 rounded-xl p-8 w-96 font-sans text-white shadow-2xl flex flex-col gap-3" dir="ltr">
+        <div className="bg-black/70 border border-white/20 rounded-2xl p-2.5 w-[400px] font-sans text-white shadow-2xl" dir="ltr">
           <button
             onClick={() => quickStart()}
-            className="w-full py-2 rounded bg-white text-black font-bold hover:bg-white/80 transition-colors"
+            className="w-full flex items-center gap-4 p-4 rounded-xl bg-white/10 hover:bg-white/15 transition-colors text-left"
           >
-            Start now
+            <span className="w-10 h-10 shrink-0 rounded-lg bg-white text-black flex items-center justify-center">
+              <Play size={20} className="ml-0.5" />
+            </span>
+            <span className="flex-1">
+              <span className="block font-semibold">Start now</span>
+              <span className="block text-xs text-white/60">Jump into session 1</span>
+            </span>
+            <ChevronRight size={18} className="text-white/60" />
           </button>
+          <div className="h-px bg-white/10 mx-4 my-1.5" />
           <button
             onClick={() => setExperimentMode(true)}
-            className="w-full py-2 rounded border border-white/40 text-white hover:bg-white/10 transition-colors"
+            className="w-full flex items-center gap-4 p-4 rounded-xl hover:bg-white/10 transition-colors text-left"
           >
-            I'm running an experiment
+            <span className="w-10 h-10 shrink-0 rounded-lg border border-white/40 flex items-center justify-center">
+              <ClipboardList size={20} />
+            </span>
+            <span className="flex-1">
+              <span className="block font-semibold">I'm running an experiment</span>
+              <span className="block text-xs text-white/60">Subject name and number, then training</span>
+            </span>
+            <ChevronRight size={18} className="text-white/60" />
           </button>
         </div>
       </div>
