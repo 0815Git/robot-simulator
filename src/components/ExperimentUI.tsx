@@ -15,8 +15,34 @@ export function ExperimentUI() {
   const downloadCSV = useTelemetryStore(s => s.downloadCSV);
   const sessionRecords = useTelemetryStore(s => s.sessionRecords);
 
+  const quickStart = useTelemetryStore(s => s.quickStart);
+
   const [idInput, setIdInput] = useState('');
   const [nameInput, setNameInput] = useState('');
+  // מסך הפתיחה: קודם בוחרים בין הרצה מיידית לבין ניסוי; רק בניסוי ממלאים פרטי נבדק.
+  const [experimentMode, setExperimentMode] = useState(false);
+
+  // ===== מסך פתיחה: בחירת מצב הרצה =====
+  if (appPhase === 'registration' && !experimentMode) {
+    return (
+      <div className="absolute inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm pointer-events-auto">
+        <div className="bg-black/70 border border-white/20 rounded-xl p-8 w-96 font-sans text-white shadow-2xl flex flex-col gap-3" dir="ltr">
+          <button
+            onClick={() => quickStart()}
+            className="w-full py-2 rounded bg-white text-black font-bold hover:bg-white/80 transition-colors"
+          >
+            Start now
+          </button>
+          <button
+            onClick={() => setExperimentMode(true)}
+            className="w-full py-2 rounded border border-white/40 text-white hover:bg-white/10 transition-colors"
+          >
+            I'm running an experiment
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   // ===== מסך רישום נבדק (כרטיס ממורכז) =====
   if (appPhase === 'registration') {
@@ -44,6 +70,12 @@ export function ExperimentUI() {
             className="w-full py-2 rounded bg-white text-black font-bold disabled:bg-white/30 disabled:text-white/50 transition-colors"
           >
             Continue
+          </button>
+          <button
+            onClick={() => setExperimentMode(false)}
+            className="w-full mt-3 text-sm text-white/60 hover:text-white transition-colors"
+          >
+            ‹ Back
           </button>
         </div>
       </div>

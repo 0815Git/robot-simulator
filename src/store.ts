@@ -213,6 +213,7 @@ interface TelemetryState {
   sessionRecords: SessionRecord[];
   resetRequest: number;
   setSubjectAndStart: (id: string, name: string) => void;
+  quickStart: () => void;
   goToTraining: () => void;
   openMenu: () => void;
   closeMenu: () => void;
@@ -681,6 +682,12 @@ export const useTelemetryStore = create<TelemetryState>((set, get) => ({
   setSubjectAndStart: (id, name) => {
     set({ impactStats: {}, subjectId: id, subjectName: name, appPhase: 'training', menuOpen: false, sessionComplete: false, viewMode: ViewMode.POV2, pov4: { ...POV4_DEFAULT }, steerMode: 'A', screenLayout: ScreenLayout.FULL_VIDEO, videoSlot1: 'robot', videoSlot2: 'drone', activePane: 1, droneView: false, droneLaunched: false, targetDissolveAt: null });
     get().requestReset();
+  },
+
+  // הרצה מיידית: בלי שם ומספר נבדק, ישר לסשן 1.
+  quickStart: () => {
+    set({ impactStats: {}, subjectId: '', subjectName: '', pov4: { ...POV4_DEFAULT } });
+    get().startSession(1);
   },
 
   goToTraining: () => {
