@@ -214,6 +214,7 @@ interface TelemetryState {
   resetRequest: number;
   setSubjectAndStart: (id: string, name: string) => void;
   quickStart: () => void;
+  goHome: () => void;
   goToTraining: () => void;
   openMenu: () => void;
   closeMenu: () => void;
@@ -688,6 +689,12 @@ export const useTelemetryStore = create<TelemetryState>((set, get) => ({
   quickStart: () => {
     set({ impactStats: {}, subjectId: '', subjectName: '', pov4: { ...POV4_DEFAULT } });
     get().startSession(1);
+  },
+
+  // חזרה למסך הפתיחה: מוחק את כל מה שנמדד ולא הורד, כדי שהנבדק הבא יתחיל נקי.
+  goHome: () => {
+    set({ ...blankTimers, appPhase: 'registration', subjectId: '', subjectName: '', currentSessionNumber: null, sessionComplete: false, menuOpen: false, sessionRecords: [], segmentRecords: [], impactStats: {}, _segImpactCount: 0, _segImpactSum: 0 });
+    get().requestReset();
   },
 
   goToTraining: () => {

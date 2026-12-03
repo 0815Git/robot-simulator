@@ -16,6 +16,8 @@ export function ExperimentUI() {
   const sessionRecords = useTelemetryStore(s => s.sessionRecords);
 
   const quickStart = useTelemetryStore(s => s.quickStart);
+  const goHome = useTelemetryStore(s => s.goHome);
+  const [confirmHome, setConfirmHome] = useState(false);
 
   const [idInput, setIdInput] = useState('');
   const [nameInput, setNameInput] = useState('');
@@ -111,11 +113,46 @@ export function ExperimentUI() {
                 <button onClick={() => downloadCSV()} className="w-full py-1 mt-1 rounded bg-white text-black font-bold hover:bg-white/80 transition-colors text-xs">
                   Finish &amp; Download ({sessionRecords.length})
                 </button>
+                <button onClick={() => { closeMenu(); setConfirmHome(true); }} className="w-full py-1 rounded border border-white/30 hover:bg-white/10 transition-colors text-xs">
+                  Back to home page
+                </button>
 
               </div>
             </div>
           )}
         </>
+      )}
+
+      {/* אישור חזרה למסך הפתיחה — הנתונים שלא הורדו נמחקים */}
+      {confirmHome && (
+        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm">
+          <div className="bg-black/80 border border-white/20 rounded-xl p-6 w-96 text-white shadow-2xl">
+            <div className="font-bold mb-2">Back to home page?</div>
+            <p className="text-sm text-white/70 mb-5">
+              The current run will end, and any data you haven't downloaded will be lost.
+            </p>
+            <div className="flex gap-2">
+              <button
+                onClick={() => setConfirmHome(false)}
+                className="flex-1 py-2 rounded border border-white/30 hover:bg-white/10 transition-colors text-sm"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => {
+                  setConfirmHome(false);
+                  setExperimentMode(false);
+                  setIdInput('');
+                  setNameInput('');
+                  goHome();
+                }}
+                className="flex-1 py-2 rounded bg-white text-black font-bold hover:bg-white/80 transition-colors text-sm"
+              >
+                Go to home page
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
